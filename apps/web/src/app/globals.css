@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/*
+ * Vishal Computers design tokens ("Trust & Authority", flat, mobile-first).
+ * Navy/blue = trust and authority (government-adjacent Janseva services, certificates).
+ * Amber = warm, local, approachable accent for primary calls to action.
+ * Contrast (WCAG AA) is noted next to the pairs components actually use.
+ */
+@theme {
+  /* Brand: navy (hero, header text, footer) */
+  --color-navy-950: #071330; /* hero / footer background */
+  --color-navy-900: #0b1f4d; /* headings on white: 16.2:1 */
+  --color-navy-800: #12306e;
+  --color-navy-700: #1a3f8f;
+
+  /* Brand: blue (primary actions, links) */
+  --color-brand-50: #eff5ff;
+  --color-brand-100: #dbe8fe;
+  --color-brand-200: #bfd5fe;
+  --color-brand-400: #60a5fa; /* bright blue on navy-950: 7.1:1 */
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #1d63ed; /* white text on it: 4.9:1 */
+  --color-brand-700: #1a4fd0; /* links on white: 6.4:1 */
+  --color-brand-800: #1b41a8;
+
+  /* Accent: amber (CTAs, highlights). Use navy-950 text on amber (10.9:1), never white. */
+  --color-accent-100: #fef3c7;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309; /* amber text on white: 5.0:1 */
+
+  /* WhatsApp */
+  --color-whatsapp-500: #25d366;
+  --color-whatsapp-700: #0f7a40; /* white text: 5.4:1 */
+  --color-whatsapp-800: #0b5e31;
+
+  /* Neutrals / surfaces */
+  --color-surface: #ffffff;
+  --color-canvas: #f6f8fc;
+  --color-muted: #eef2f8;
+  --color-border: #d5dce8;
+  --color-border-strong: #7b8799; /* input borders: 3.6:1 (non-text 3:1) */
+  --color-ink: #0f172a; /* body text: 17.8:1 */
+  --color-ink-soft: #475569; /* secondary text: 7.5:1 */
+
+  /* Semantic states */
+  --color-success-50: #ecfdf3;
+  --color-success-700: #067647;
+  --color-warning-50: #fffaeb;
+  --color-warning-700: #93370d;
+  --color-danger-50: #fef3f2;
+  --color-danger-600: #d92d20;
+  --color-danger-700: #b42318;
+  --color-info-50: #eff5ff;
+  --color-info-700: #1a4fd0;
+
+  /* Typography: Poppins (headings) + Mukta (body). Both ship Latin + Devanagari. */
+  --font-sans: var(--font-mukta), "Mukta", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-heading: var(--font-poppins), "Poppins", var(--font-mukta), "Nirmala UI", system-ui, sans-serif;
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+
+  /* Elevation scale (subtle, navy-tinted) */
+  --shadow-card: 0 1px 2px rgb(11 31 77 / 0.06), 0 4px 12px rgb(11 31 77 / 0.06);
+  --shadow-raised: 0 2px 4px rgb(11 31 77 / 0.08), 0 12px 28px rgb(11 31 77 / 0.12);
+  --shadow-focus: 0 0 0 3px rgb(59 130 246 / 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 200ms var(--ease-out) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    color: var(--color-navy-900);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  /* Devanagari needs more vertical room for matras; never clip with tight leading. */
+  :lang(hi) {
+    line-height: 1.7;
+  }
+
+  a,
+  button,
+  [role="button"],
+  label[for],
+  select,
+  summary {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  /* One consistent, highly visible keyboard focus ring. */
+  :focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-accent-400);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Online exam focus mode (Phase 4): the exam runner sets `data-exam-focus` on <html> while an attempt is running.
+ * The site chrome (top bar, header, footer, WhatsApp button, portal menu) carries `data-site-chrome` and is hidden,
+ * so the student sees only the timer, the question and the palette. The skip link and <main> stay.
+ */
+html[data-exam-focus] [data-site-chrome] {
+  display: none;
+}
+
+html[data-exam-focus] [data-portal-grid] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-exam-focus] {
+  scroll-padding-top: 6rem;
+}
+
+/*
+ * Printing (admission form, Phase 3): A4 with 12 mm margins. The site chrome (top bar, header, footer,
+ * WhatsApp button, portal/admin menus, print buttons) carries `print:hidden`. Background colours are kept
+ * for status pills only; everything else prints black on white.
+ */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  body {
+    min-height: 0;
+    display: block;
+  }
+
+  .print-exact {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  a[href] {
+    text-decoration: none;
+  }
+}
+
+/*
+ * Certificate (Phase 5): A4 LANDSCAPE for the certificate page only. The sheet uses the named page "certificate";
+ * the certificate view also renders a scoped `@page { size: A4 landscape }` while it is open (for browsers without
+ * named pages). The admission form keeps the A4 portrait default above.
+ */
+@page certificate {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  .certificate-sheet {
+    page: certificate;
+    break-inside: avoid;
+  }
+}
