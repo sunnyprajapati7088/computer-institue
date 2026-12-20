@@ -2,7 +2,17 @@ import { SITE, fullAddress, type CourseDto } from "@vc/shared";
 import type { Metadata } from "next";
 
 /** Public base URL (sitemap, robots, canonical, Open Graph). Set NEXT_PUBLIC_SITE_URL in production. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+
+/**
+ * "example.org", " https://example.org/ " → "https://example.org". A value without a scheme gets https://
+ * (a bare domain once broke the production build: new URL() rejects it). Unset → http://localhost:3000.
+ */
+export function normalizeSiteUrl(raw: string | undefined): string {
+  const v = (raw ?? "").trim().replace(/\/+$/, "");
+  if (!v) return "http://localhost:3000";
+  return /^https?:\/\//i.test(v) ? v : `https://${v}`;
+}
 
 export const absoluteUrl = (path = "/") => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
